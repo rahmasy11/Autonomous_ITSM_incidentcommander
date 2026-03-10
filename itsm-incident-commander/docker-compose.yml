@@ -1,0 +1,130 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Autonomous ITSM Incident Commander — Docker Compose
+#
+# Services:
+#   agent       — Main agent process (processes incidents)
+#   dashboard   — Streamlit LLMOps dashboard
+#   prometheus  — Metrics scraping
+#   grafana     — Metrics visualisation (optional; use instead of Streamlit)
+#
+# Quickstart:
+#   cp .env.example .env
+#   docker-compose up -d
+#   docker-compose logs -f agent
+# ─────────────────────────────────────────────────────────────────────────────
+
+x-common-env: &common-env
+  OPENAI_API_KEY: ${OPENAI_API_KEY}
+  CHROMA_PERSIST_DIR: /data/chroma_db
+  SOP_DIR: /app/data/sops
+  LOG_DIR: /app/logs
+  METRICS_LOG_FILE: /app/logs/metrics.jsonl
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  RETRIEVER_TOP_K: ${RETRIEVER_TOP_K:-5}
+  AGENT_MAX_ITERATIONS: ${AGENT_MAX_ITERATIONS:-5}
+  AGENT_TEMPERATURE: ${AGENT_TEMPERATURE:-0.0}
+  METRICS_PORT: 8001
+
+volumes:
+  chroma-data:
+  app-logs:
+
+services:
+  # ── Agent service ────────────────────────────────────────────────────────
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: itsm-incident-commander:latest
+    container_name: itsm-agent
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+      AGENT_VERBOSE: ${AGENT_VERBOSE:-false}
+    volumes:
+      - chroma-data:/data/chroma_db
+      - app-logs:/app/logs
+      - ./data:/app/data:ro        # Mount SOPs read-only
+    ports:
+      - "8001:8001"                # Prometheus metrics endpoint
+    command: >
+      sh -c "
+        echo 'Ingesting SOPs...' &&
+        python -m src.main ingest-sops --sop-dir /app/data/sops &&
+        echo 'Processing sample incidents...' &&
+        python -m src.main process-samples
+      "
+    healthcheck:
+      test: ["CMD", "python", "-c", "import chromadb; print('ok')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # ── LLMOps Dashboard ──────────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: itsm-incident-commander:latest
+    container_name: itsm-dashboard
+    restart: unless-stopped
+    environment:
+      <<: *common-env
+    volumes:
+      - app-logs:/app/logs         # Dashboard reads metrics from shared log volume
+      - chroma-data:/data/chroma_db
+    ports:
+      - "8501:8501"                # Streamlit default port
+    command: >
+      streamlit run src/monitoring/dashboard.py
+        --server.port=8501
+        --server.address=0.0.0.0
+        --server.headless=true
+        --browser.gatherUsageStats=false
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      agent:
+        condition: service_healthy
+
+  # ── Prometheus ────────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: itsm-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    depends_on:
+      - agent
+
+  # ── Grafana (optional — use instead of Streamlit for production) ──────────
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: itsm-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    profiles:
+      - grafana    # Only start with: docker-compose --profile grafana up

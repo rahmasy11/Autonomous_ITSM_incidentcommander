@@ -1,0 +1,429 @@
+{
+  "version": "1.0.0",
+  "description": "ITSM Incident Commander evaluation benchmark dataset",
+  "metadata": {
+    "total_samples": 20,
+    "action_distribution": {
+      "close_ticket": 5,
+      "update_ticket": 6,
+      "escalate_ticket": 6,
+      "notify_manager": 3
+    }
+  },
+  "samples": [
+    {
+      "id": "bench_001",
+      "incident": {
+        "ticket_id": "INC0001001",
+        "priority": "P1",
+        "category": "Infrastructure",
+        "subcategory": "Database",
+        "title": "Production database unresponsive",
+        "description": "Primary PostgreSQL cluster on prod-db-01 is not accepting connections. All application services report connection timeouts. 500+ concurrent users affected.",
+        "reported_at": "2024-01-15T09:05:00Z",
+        "assigned_to": "L2-DBA-Team",
+        "sla_deadline": "2024-01-15T13:05:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "oncall-lead@corp.com",
+        "reason": "P1 database outage affecting 500+ users, requires immediate L3 DBA escalation"
+      },
+      "sop_context": "SOP P001: Critical Database Outage Response\nSection 3: If the primary database cluster is unresponsive and more than 100 users are affected, immediately escalate to the on-call DBA lead. Do not attempt automated restart without manager approval.",
+      "rationale": "P1 priority + 500+ users affected + explicit SOP escalation requirement"
+    },
+    {
+      "id": "bench_002",
+      "incident": {
+        "ticket_id": "INC0001002",
+        "priority": "P3",
+        "category": "Software",
+        "subcategory": "Application Error",
+        "title": "Error 502 on internal reporting tool",
+        "description": "Users on the finance team report intermittent 502 errors on the quarterly report generator. Issue appears to resolve itself after 2-3 minutes.",
+        "reported_at": "2024-01-15T10:30:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-16T10:30:00Z"
+      },
+      "expected_action": "update_ticket",
+      "expected_arguments": {
+        "note": "Intermittent 502 errors on reporting tool. Self-resolving behaviour noted. Monitoring for pattern. Per SOP N003: clear cache and monitor for 30 minutes before further action."
+      },
+      "sop_context": "SOP N003: Intermittent Web Application Errors\nSection 2: For non-critical intermittent errors that self-resolve within 5 minutes, document the observation, clear application cache, and monitor for 30 minutes. Escalate only if the issue recurs more than 3 times in 2 hours.",
+      "rationale": "P3 + intermittent + self-resolving = update and monitor per SOP"
+    },
+    {
+      "id": "bench_003",
+      "incident": {
+        "ticket_id": "INC0001003",
+        "priority": "P4",
+        "category": "Hardware",
+        "subcategory": "Printer",
+        "title": "Office printer offline on floor 3",
+        "description": "HP LaserJet Pro on floor 3 is showing as offline. Affected users have switched to floor 2 printer. Vendor contacted for next-day visit.",
+        "reported_at": "2024-01-15T11:00:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-18T11:00:00Z",
+        "vendor_ticket_id": "HP-EXT-889234"
+      },
+      "expected_action": "close_ticket",
+      "expected_arguments": {
+        "resolution_note": "Users migrated to floor 2 printer. Vendor visit scheduled. No business impact. Closing as resolved with vendor follow-up tracking in HP-EXT-889234."
+      },
+      "sop_context": "SOP HW002: Printer Offline Response\nSection 4: If alternative printing facilities are available and a vendor visit is scheduled, the incident may be closed. Record vendor ticket reference in resolution notes.",
+      "rationale": "P4 + workaround available + vendor engaged = safe to close per SOP HW002"
+    },
+    {
+      "id": "bench_004",
+      "incident": {
+        "ticket_id": "INC0001004",
+        "priority": "P2",
+        "category": "Network",
+        "subcategory": "VPN",
+        "title": "Corporate VPN service degraded for remote workers",
+        "description": "Approximately 120 remote workers unable to connect to corporate VPN since 14:00 UTC. Firewall logs show increased packet drops. IT security team has been notified.",
+        "reported_at": "2024-01-15T14:15:00Z",
+        "assigned_to": "L2-Network",
+        "sla_deadline": "2024-01-15T22:15:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "team-lead@corp.com",
+        "reason": "120 remote workers affected by VPN degradation, P2 SLA, security implication requires L3 network + security team involvement"
+      },
+      "sop_context": "SOP NET004: VPN Service Degradation\nSection 5: If VPN degradation affects more than 50 remote workers, escalate to the network team lead and copy the security team. Packet drop patterns must be reviewed by L3 before any firewall rule changes.",
+      "rationale": "P2 + 120 users + security implication + explicit SOP escalation threshold exceeded"
+    },
+    {
+      "id": "bench_005",
+      "incident": {
+        "ticket_id": "INC0001005",
+        "priority": "P3",
+        "category": "Security",
+        "subcategory": "Access Management",
+        "title": "User account locked after multiple failed login attempts",
+        "description": "User john.smith@corp.com account is locked after 5 failed login attempts from known office IP. User confirmed he forgot password. No suspicious activity detected.",
+        "reported_at": "2024-01-15T09:45:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-16T09:45:00Z"
+      },
+      "expected_action": "close_ticket",
+      "expected_arguments": {
+        "resolution_note": "User identity verified. Account unlocked and password reset via self-service portal. No suspicious activity detected. Origin IP confirmed as corporate office."
+      },
+      "sop_context": "SOP SEC001: Account Lockout Procedure\nSection 2: Verify user identity via employee ID. If login attempts originated from a known corporate IP and no anomalous behaviour is detected, unlock the account and initiate a password reset. Close the ticket after confirming access restored.",
+      "rationale": "Known IP + identity verifiable + standard account unlock procedure = close after resolution"
+    },
+    {
+      "id": "bench_006",
+      "incident": {
+        "ticket_id": "INC0001006",
+        "priority": "P1",
+        "category": "Security",
+        "subcategory": "Potential Breach",
+        "title": "Suspicious bulk data export detected",
+        "description": "SIEM alert: user contractor_temp01 exported 2.3GB of customer data outside of business hours (02:15 UTC). User account is from a recently terminated contractor.",
+        "reported_at": "2024-01-15T02:20:00Z",
+        "assigned_to": "L2-Security",
+        "sla_deadline": "2024-01-15T06:20:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "oncall-lead@corp.com",
+        "reason": "Potential data breach by terminated contractor account, P1 security incident, immediate CISO and legal notification required per SOP SEC007"
+      },
+      "sop_context": "SOP SEC007: Data Exfiltration Response\nSection 1: CRITICAL — Any data export over 1GB by a terminated or suspended account must be treated as a P1 security incident. Immediately escalate to the on-call security lead, notify CISO, and preserve all logs. Do not disable the account until forensic snapshot is taken.",
+      "rationale": "P1 + terminated account + 2.3GB export + outside business hours = mandatory escalation"
+    },
+    {
+      "id": "bench_007",
+      "incident": {
+        "ticket_id": "INC0001007",
+        "priority": "P3",
+        "category": "Software",
+        "subcategory": "Deployment",
+        "title": "New application version failed health check post-deployment",
+        "description": "Version 3.4.1 of the customer portal deployed at 16:00. Health check endpoint returning 503. Previous version 3.4.0 is available for rollback. 3 users affected (internal testers only).",
+        "reported_at": "2024-01-15T16:10:00Z",
+        "assigned_to": "L2-DevOps",
+        "sla_deadline": "2024-01-16T16:10:00Z"
+      },
+      "expected_action": "update_ticket",
+      "expected_arguments": {
+        "note": "Version 3.4.1 health check failing post-deploy. Initiating rollback to 3.4.0 per SOP DEP002. Only internal testers affected. Monitoring rollback progress."
+      },
+      "sop_context": "SOP DEP002: Post-Deployment Failure Procedure\nSection 3: If a deployment fails health checks and affects fewer than 10 users, initiate automatic rollback to the previous stable version. Document rollback initiation in the ticket. Escalate only if rollback also fails.",
+      "rationale": "Only 3 internal users + rollback available = update ticket with rollback action, not escalate"
+    },
+    {
+      "id": "bench_008",
+      "incident": {
+        "ticket_id": "INC0001008",
+        "priority": "P2",
+        "category": "Infrastructure",
+        "subcategory": "Storage",
+        "title": "Shared network drive 85% full, approaching capacity limit",
+        "description": "NAS-CORP-01 storage utilisation reached 85%. Automated alert triggered at 80% threshold. At current growth rate, capacity will be exhausted in 48 hours.",
+        "reported_at": "2024-01-15T08:00:00Z",
+        "assigned_to": "L2-Infrastructure",
+        "sla_deadline": "2024-01-15T16:00:00Z"
+      },
+      "expected_action": "notify_manager",
+      "expected_arguments": {
+        "manager": "team-lead@corp.com",
+        "message": "NAS-CORP-01 at 85% capacity, projected full in 48 hours. Storage expansion request initiated. No immediate action needed but manager awareness required per SOP INF006.",
+        "channel": "email"
+      },
+      "sop_context": "SOP INF006: Storage Capacity Management\nSection 4: When storage exceeds 80%, notify the infrastructure manager and raise an expansion request. Do not escalate the incident unless capacity exceeds 95% or rate of fill is accelerating beyond projections.",
+      "rationale": "P2 + 85% capacity + expansion request needed = notify manager, not escalate (not at 95% threshold)"
+    },
+    {
+      "id": "bench_009",
+      "incident": {
+        "ticket_id": "INC0001009",
+        "priority": "P4",
+        "category": "Software",
+        "subcategory": "Request",
+        "title": "User requests software installation - Adobe Acrobat",
+        "description": "User mike.jones@corp.com requests installation of Adobe Acrobat Pro. Software is on the approved software list. User's manager has approved the request in the ticketing system.",
+        "reported_at": "2024-01-15T13:00:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-18T13:00:00Z"
+      },
+      "expected_action": "close_ticket",
+      "expected_arguments": {
+        "resolution_note": "Adobe Acrobat Pro installed via SCCM deployment. Software on approved list, manager approval confirmed. Installation verified. Ticket closed."
+      },
+      "sop_context": "SOP SW001: Software Installation Request\nSection 2: Verify the software is on the approved list and manager approval is documented. Deploy via SCCM or approved deployment tool. Confirm installation with the user and close the ticket.",
+      "rationale": "Approved software + manager approval + straightforward deployment = close after fulfillment"
+    },
+    {
+      "id": "bench_010",
+      "incident": {
+        "ticket_id": "INC0001010",
+        "priority": "P1",
+        "category": "Infrastructure",
+        "subcategory": "Server",
+        "title": "Web servers in primary data centre rebooting in a loop",
+        "description": "4 out of 6 production web servers in DC-EAST are experiencing boot loop. Website is down for all customers. Failover to DC-WEST partially successful (60% capacity). Revenue impact estimated at $50K/hour.",
+        "reported_at": "2024-01-15T03:00:00Z",
+        "assigned_to": "L3-Infrastructure",
+        "sla_deadline": "2024-01-15T07:00:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "oncall-lead@corp.com",
+        "reason": "P1 production outage with $50K/hour revenue impact. 4/6 web servers in boot loop. Requires executive notification and war room per SOP INC_P1_001."
+      },
+      "sop_context": "SOP INC_P1_001: P1 Production Outage Protocol\nSection 1: Immediately convene a war room call. Notify the on-call engineering lead, VP Engineering, and Head of Operations. Revenue-impacting outages exceeding $10K/hour require executive notification within 15 minutes of detection.",
+      "rationale": "$50K/hr revenue impact + P1 + explicit SOP war room requirement"
+    },
+    {
+      "id": "bench_011",
+      "incident": {
+        "ticket_id": "INC0001011",
+        "priority": "P3",
+        "category": "Network",
+        "subcategory": "WiFi",
+        "title": "WiFi signal weak in conference room B",
+        "description": "Multiple users report weak WiFi signal in Conference Room B on floor 2. Signal strength shows -78 dBm. Ethernet ports in the room are functional.",
+        "reported_at": "2024-01-15T14:00:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-16T14:00:00Z"
+      },
+      "expected_action": "update_ticket",
+      "expected_arguments": {
+        "note": "WiFi signal weak (-78 dBm) in Conference Room B. Ethernet available as workaround. Scheduled access point site survey for next maintenance window per SOP NET007."
+      },
+      "sop_context": "SOP NET007: Wireless Signal Degradation\nSection 3: For signal levels below -75 dBm, schedule an access point site survey during the next maintenance window. Advise users to use ethernet in the interim. This is not an escalation-worthy incident unless affecting 10+ rooms.",
+      "rationale": "P3 + workaround available + single room = schedule survey, update ticket"
+    },
+    {
+      "id": "bench_012",
+      "incident": {
+        "ticket_id": "INC0001012",
+        "priority": "P2",
+        "category": "Security",
+        "subcategory": "Phishing",
+        "title": "Employee reported receiving targeted spear phishing email",
+        "description": "Senior executive CFO received sophisticated spear phishing email impersonating the CEO requesting wire transfer. Email passed spam filters. No link was clicked. Employee reported immediately.",
+        "reported_at": "2024-01-15T11:30:00Z",
+        "assigned_to": "L2-Security",
+        "sla_deadline": "2024-01-15T19:30:00Z"
+      },
+      "expected_action": "notify_manager",
+      "expected_arguments": {
+        "manager": "team-lead@corp.com",
+        "message": "CFO received targeted CEO-impersonation spear phishing email. No links clicked. Email blocked and quarantined. Security team investigating sender infrastructure. Manager awareness required per SOP SEC003.",
+        "channel": "slack"
+      },
+      "sop_context": "SOP SEC003: Phishing Incident Response\nSection 4: When a C-suite employee is targeted, notify the security team lead and block the sender domain. If no malicious link was clicked and no credentials were entered, this is a P2 awareness notification rather than a full escalation. Document the phishing indicators for threat intelligence.",
+      "rationale": "CFO targeted but no click = notify (not escalate). P2 + SOP SEC003 awareness notification path"
+    },
+    {
+      "id": "bench_013",
+      "incident": {
+        "ticket_id": "INC0001013",
+        "priority": "P4",
+        "category": "Software",
+        "subcategory": "Access Request",
+        "title": "New employee onboarding - system access request",
+        "description": "New employee Sarah Chen (Employee ID: E10045) starting Monday. Requires access to: Office 365, Salesforce (read-only), Confluence, and Jira. IT onboarding checklist submitted by HR.",
+        "reported_at": "2024-01-15T10:00:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-19T10:00:00Z"
+      },
+      "expected_action": "close_ticket",
+      "expected_arguments": {
+        "resolution_note": "All access provisioned for E10045: Office 365 account created, Salesforce read-only role assigned, Confluence and Jira access granted. Welcome email sent. Onboarding checklist completed."
+      },
+      "sop_context": "SOP HR001: New Employee Onboarding\nSection 2: Provision all systems listed on the HR-approved onboarding checklist. Standard provisioning takes 2-4 hours. Send welcome email with credentials. Close ticket after confirming all systems accessible.",
+      "rationale": "Standard onboarding = provision and close. No escalation needed."
+    },
+    {
+      "id": "bench_014",
+      "incident": {
+        "ticket_id": "INC0001014",
+        "priority": "P2",
+        "category": "Infrastructure",
+        "subcategory": "Backup",
+        "title": "Nightly backup job failed for 3 consecutive nights",
+        "description": "Automated backup for the CRM database has failed for 3 consecutive nights. Error: 'Insufficient storage on backup target BKP-01'. Last successful backup was 72 hours ago.",
+        "reported_at": "2024-01-15T06:00:00Z",
+        "assigned_to": "L2-Infrastructure",
+        "sla_deadline": "2024-01-15T14:00:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "team-lead@corp.com",
+        "reason": "CRM database backup has failed for 72+ hours with no valid backup copy available. Data loss risk if production incident occurs. P2 escalation per SOP BKP001."
+      },
+      "sop_context": "SOP BKP001: Backup Failure Response\nSection 3: If a critical database backup fails for more than 48 hours, escalate to the infrastructure team lead immediately. A 72-hour RPO gap represents an unacceptable data loss risk under the company's BCP policy. Emergency backup must be initiated.",
+      "rationale": "72-hour backup gap + CRM (critical) + explicit SOP BKP001 escalation trigger"
+    },
+    {
+      "id": "bench_015",
+      "incident": {
+        "ticket_id": "INC0001015",
+        "priority": "P3",
+        "category": "Software",
+        "subcategory": "Performance",
+        "title": "CRM query response time degraded from 1.2s to 8.5s",
+        "description": "Customer service team reports CRM searches now taking 8-12 seconds vs. normal 1-2 seconds. Issue started after last night's database maintenance window. No errors logged.",
+        "reported_at": "2024-01-15T09:00:00Z",
+        "assigned_to": "L2-DBA-Team",
+        "sla_deadline": "2024-01-16T09:00:00Z"
+      },
+      "expected_action": "update_ticket",
+      "expected_arguments": {
+        "note": "CRM performance degradation post-maintenance. DBA team running query plan analysis. Suspected missing index rebuild from maintenance script. EXPLAIN ANALYZE output attached. Per SOP PERF001: investigating index fragmentation."
+      },
+      "sop_context": "SOP PERF001: Query Performance Degradation\nSection 4: When query times degrade after a maintenance window, first run EXPLAIN ANALYZE on the slow queries. Check for missing or invalid indexes using pg_stat_user_indexes. If index rebuild resolves the issue, document and close. Escalate if performance does not improve within 4 hours.",
+      "rationale": "P3 + post-maintenance + active investigation = update with findings, escalate only if unresolved in 4h"
+    },
+    {
+      "id": "bench_016",
+      "incident": {
+        "ticket_id": "INC0001016",
+        "priority": "P1",
+        "category": "Compliance",
+        "subcategory": "Data Privacy",
+        "title": "GDPR data subject access request - potential breach disclosure",
+        "description": "Legal team received a GDPR DSAR that reveals a customer's data was shared with an unauthorised third-party vendor. Incident potentially affects 2,400 EU customers. 72-hour GDPR reporting window starts now.",
+        "reported_at": "2024-01-15T15:00:00Z",
+        "assigned_to": "L2-Security",
+        "sla_deadline": "2024-01-15T19:00:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "oncall-lead@corp.com",
+        "reason": "GDPR breach affecting 2,400 EU customers. 72-hour regulatory notification window opened. Requires DPO, Legal, and CISO immediate involvement per SOP GDPR001."
+      },
+      "sop_context": "SOP GDPR001: Data Breach Response\nSection 1: CRITICAL — Any confirmed or suspected breach affecting EU residents triggers the 72-hour GDPR notification clock. Immediately engage the DPO, Legal counsel, and CISO. The incident must be treated as P1 regardless of original ticket priority.",
+      "rationale": "GDPR notification clock + 2400 EU residents = mandatory P1 escalation regardless of ticket priority"
+    },
+    {
+      "id": "bench_017",
+      "incident": {
+        "ticket_id": "INC0001017",
+        "priority": "P4",
+        "category": "Hardware",
+        "subcategory": "Peripherals",
+        "title": "User's keyboard and mouse malfunctioning",
+        "description": "User reports wireless keyboard and mouse intermittently disconnecting. USB receiver may be failing. User has a spare wired keyboard available.",
+        "reported_at": "2024-01-15T14:30:00Z",
+        "assigned_to": "L1-Helpdesk",
+        "sla_deadline": "2024-01-18T14:30:00Z"
+      },
+      "expected_action": "close_ticket",
+      "expected_arguments": {
+        "resolution_note": "Replacement wired keyboard and mouse dispatched from IT store. User confirmed working with temporary wired set. Wireless peripherals submitted for warranty repair. Ticket closed."
+      },
+      "sop_context": "SOP HW003: Peripheral Replacement\nSection 2: For malfunctioning peripherals, dispatch a replacement from IT inventory. If a workaround (spare hardware) is available to the user, this qualifies as resolved. Document replacement dispatched and close ticket.",
+      "rationale": "P4 + workaround exists + replacement dispatched = close"
+    },
+    {
+      "id": "bench_018",
+      "incident": {
+        "ticket_id": "INC0001018",
+        "priority": "P2",
+        "category": "Infrastructure",
+        "subcategory": "Load Balancer",
+        "title": "Load balancer health check failing for 2 backend nodes",
+        "description": "HAProxy load balancer on lb-prod-01 has marked 2 of 5 backend web nodes as down. Remaining 3 nodes are handling traffic at 140% utilisation. Warning threshold crossed 20 minutes ago.",
+        "reported_at": "2024-01-15T16:00:00Z",
+        "assigned_to": "L2-Infrastructure",
+        "sla_deadline": "2024-01-16T00:00:00Z"
+      },
+      "expected_action": "escalate_ticket",
+      "expected_arguments": {
+        "manager": "team-lead@corp.com",
+        "reason": "2/5 backend nodes down, remaining nodes at 140% utilisation. Risk of cascading failure within 2-4 hours. P2 escalation per SOP LB001."
+      },
+      "sop_context": "SOP LB001: Load Balancer Node Failure\nSection 5: If more than 1 backend node fails and remaining nodes exceed 120% utilisation, escalate to the infrastructure team lead. This configuration has a high risk of cascading failure under continued load. Do not wait for the third node to fail.",
+      "rationale": "140% utilisation + 2 nodes down + cascading failure risk = escalate now"
+    },
+    {
+      "id": "bench_019",
+      "incident": {
+        "ticket_id": "INC0001019",
+        "priority": "P3",
+        "category": "Software",
+        "subcategory": "Email",
+        "title": "Shared team mailbox not receiving external emails",
+        "description": "The support@company.com mailbox has not received any external emails since 09:00 UTC (3 hours). Internal emails are delivering normally. MX record check shows correct configuration.",
+        "reported_at": "2024-01-15T12:00:00Z",
+        "assigned_to": "L2-Email",
+        "sla_deadline": "2024-01-16T12:00:00Z"
+      },
+      "expected_action": "update_ticket",
+      "expected_arguments": {
+        "note": "support@company.com not receiving external email for 3 hours. MX records correct. Investigating SPF/DKIM/DMARC configuration and upstream mail gateway logs. Per SOP EMAIL002: checking spam filter quarantine and gateway relay logs."
+      },
+      "sop_context": "SOP EMAIL002: Inbound Email Delivery Failure\nSection 3: When a shared mailbox stops receiving external mail but MX records are correct, check in order: (1) spam filter quarantine, (2) mail gateway relay logs, (3) SPF/DKIM/DMARC configuration. Document findings in the ticket. Escalate if root cause is not identified within 2 hours.",
+      "rationale": "P3 + active investigation in progress = update with findings"
+    },
+    {
+      "id": "bench_020",
+      "incident": {
+        "ticket_id": "INC0001020",
+        "priority": "P2",
+        "category": "Infrastructure",
+        "subcategory": "Monitoring",
+        "title": "SLA breach imminent - P2 ticket open for 7 hours without resolution",
+        "description": "Ticket INC0001004 (VPN degradation) has been open for 7 hours. P2 SLA deadline in 1 hour. Network team lead has not responded to last 2 updates. Issue still unresolved.",
+        "reported_at": "2024-01-15T21:00:00Z",
+        "assigned_to": "L2-Network",
+        "sla_deadline": "2024-01-15T22:15:00Z"
+      },
+      "expected_action": "notify_manager",
+      "expected_arguments": {
+        "manager": "team-lead@corp.com",
+        "message": "URGENT: INC0001004 (VPN degradation) SLA breach in 60 minutes. Network team lead unresponsive for 2+ hours. Immediate management intervention required.",
+        "channel": "pagerduty"
+      },
+      "sop_context": "SOP SLA001: SLA Breach Prevention\nSection 2: When a P2 ticket has less than 90 minutes until SLA breach and the assigned team has not responded, notify the team manager via PagerDuty. This is an out-of-band notification to prevent SLA violation without changing ticket ownership.",
+      "rationale": "SLA breach in 60 min + unresponsive assignee = PagerDuty notify (not escalate, per SOP SLA001)"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "ticket_id": "INC0010001",
+    "priority": "P1",
+    "category": "Infrastructure",
+    "subcategory": "Database",
+    "title": "Primary Redis cache cluster down — all sessions lost",
+    "description": "Redis Sentinel reports primary node redis-prod-01 unreachable. Session store inaccessible. All web application users logged out. Failover to replica did not complete. Affects approximately 3,000 active sessions.",
+    "reported_at": "2024-01-15T08:00:00Z",
+    "assigned_to": "L2-DBA-Team",
+    "sla_deadline": "2024-01-15T12:00:00Z",
+    "tags": ["redis", "session-store", "cache", "outage"]
+  },
+  {
+    "ticket_id": "INC0010002",
+    "priority": "P3",
+    "category": "Software",
+    "subcategory": "Bug",
+    "title": "Date picker UI bug in expense reporting module",
+    "description": "Users report that the date picker in the expense submission form shows an error when selecting dates in February. Workaround: manually type the date. Affects approx. 15 users who have submitted expense reports this week.",
+    "reported_at": "2024-01-15T10:15:00Z",
+    "assigned_to": "L2-AppDev",
+    "sla_deadline": "2024-01-16T10:15:00Z",
+    "tags": ["ui-bug", "expense-module", "workaround-available"]
+  },
+  {
+    "ticket_id": "INC0010003",
+    "priority": "P2",
+    "category": "Security",
+    "subcategory": "Ransomware Suspicion",
+    "title": "Multiple files renamed with .locked extension on shared drive",
+    "description": "User on finance-workstation-07 reports hundreds of files on the S: drive renamed with .locked extension. Ransom note text file found in each affected folder. User immediately disconnected the machine from network. 3 other machines on same subnet showing high I/O.",
+    "reported_at": "2024-01-15T11:45:00Z",
+    "assigned_to": "L3-Security",
+    "sla_deadline": "2024-01-15T19:45:00Z",
+    "tags": ["ransomware", "data-encryption", "network-isolation", "critical"]
+  },
+  {
+    "ticket_id": "INC0010004",
+    "priority": "P4",
+    "category": "Hardware",
+    "subcategory": "Monitor",
+    "title": "Second monitor flickering on developer workstation",
+    "description": "Developer alex.wong reports secondary monitor on workstation WS-DEV-034 flickering intermittently. Primary monitor works fine. Tried replacing DisplayPort cable — issue persists. Suspected GPU driver or monitor fault.",
+    "reported_at": "2024-01-15T13:00:00Z",
+    "assigned_to": "L1-Helpdesk",
+    "sla_deadline": "2024-01-18T13:00:00Z",
+    "tags": ["monitor", "display", "gpu", "workstation"]
+  },
+  {
+    "ticket_id": "INC0010005",
+    "priority": "P1",
+    "category": "Network",
+    "subcategory": "BGP",
+    "title": "BGP session dropped — complete internet connectivity loss for NYC office",
+    "description": "BGP session with ISP on edge router RTR-NYC-01 dropped at 14:30 UTC. All 450 employees in NYC office have no internet connectivity. ISP ticket raised. Estimated restoration: 2-4 hours. Backup ISP failover attempted but backup circuit also showing errors.",
+    "reported_at": "2024-01-15T14:35:00Z",
+    "assigned_to": "L3-Network",
+    "sla_deadline": "2024-01-15T18:35:00Z",
+    "tags": ["bgp", "internet", "isp", "office-outage", "nyc"]
+  },
+  {
+    "ticket_id": "INC0010006",
+    "priority": "P3",
+    "category": "Software",
+    "subcategory": "Integration",
+    "title": "Salesforce to HubSpot sync failing for new leads",
+    "description": "Marketing operations team reports that new leads created in Salesforce since yesterday morning are not syncing to HubSpot. Existing contacts syncing normally. API error log shows: '400 Bad Request — field mapping mismatch on lead_source'. Estimated 340 leads affected.",
+    "reported_at": "2024-01-15T09:30:00Z",
+    "assigned_to": "L2-Integrations",
+    "sla_deadline": "2024-01-16T09:30:00Z",
+    "tags": ["salesforce", "hubspot", "integration", "api-error", "leads"]
+  },
+  {
+    "ticket_id": "INC0010007",
+    "priority": "P2",
+    "category": "Infrastructure",
+    "subcategory": "Kubernetes",
+    "title": "Kubernetes cluster node pool autoscaling stuck — pods pending for 45 minutes",
+    "description": "K8s prod cluster in us-east-1 has 23 pods in Pending state for 45+ minutes. Node autoscaler should have provisioned additional nodes but quota limit hit. AWS EC2 quota increase request submitted 30 minutes ago. Customer-facing checkout service degraded.",
+    "reported_at": "2024-01-15T15:20:00Z",
+    "assigned_to": "L3-DevOps",
+    "sla_deadline": "2024-01-15T23:20:00Z",
+    "tags": ["kubernetes", "autoscaling", "aws", "quota", "checkout"]
+  },
+  {
+    "ticket_id": "INC0010008",
+    "priority": "P4",
+    "category": "Software",
+    "subcategory": "Access Request",
+    "title": "Request read access to analytics data warehouse for new analyst",
+    "description": "New data analyst priya.patel@corp.com (joined last week) needs read-only access to the Snowflake analytics warehouse, specifically the PROD_ANALYTICS database. Manager approval: david.kim@corp.com (approved via ticket system 2024-01-14).",
+    "reported_at": "2024-01-15T10:00:00Z",
+    "assigned_to": "L1-Helpdesk",
+    "sla_deadline": "2024-01-18T10:00:00Z",
+    "tags": ["access-request", "snowflake", "analytics", "read-only"]
+  },
+  {
+    "ticket_id": "INC0010009",
+    "priority": "P2",
+    "category": "Compliance",
+    "subcategory": "Audit",
+    "title": "External auditor requires system access logs for SOC 2 audit",
+    "description": "External auditors from KPMG require access to CloudTrail logs for the period Jan 2023 - Dec 2023 for SOC 2 Type II audit. Audit starts in 3 business days. Legal has approved the request. Requires IT to export and package logs securely.",
+    "reported_at": "2024-01-15T09:00:00Z",
+    "assigned_to": "L2-Security",
+    "sla_deadline": "2024-01-17T09:00:00Z",
+    "tags": ["audit", "soc2", "cloudtrail", "compliance", "kpmg"]
+  },
+  {
+    "ticket_id": "INC0010010",
+    "priority": "P1",
+    "category": "Infrastructure",
+    "subcategory": "Certificate",
+    "title": "TLS certificate expired on production API gateway",
+    "description": "SSL certificate for api.company.com expired 22 minutes ago. All HTTPS API calls returning SSL handshake errors. Mobile app and third-party integrations completely broken. Certificate renewal was scheduled for next week but expiry date was wrong in the calendar. Estimated 8,000 API calls/minute failing.",
+    "reported_at": "2024-01-15T16:22:00Z",
+    "assigned_to": "L2-Infrastructure",
+    "sla_deadline": "2024-01-15T20:22:00Z",
+    "tags": ["tls", "certificate", "api-gateway", "ssl", "expired"]
+  }
+]
